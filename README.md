@@ -16,19 +16,31 @@ O progresso abaixo é atualizado automaticamente a cada alteração no repositó
 | Capítulo 4 |  0.00%   |
 | Capítulo 5 |  85.00%   |
 
-> Note que: este projeto é desenvolvido por uma pequena equipe de voluntários. Como DELTARUNE possui uma **grande** quantidade de conteúdo, as atualizações podem levar algum tempo, porém, reforçamos que buscamos entregar nossas traduções com capricho e dedicação.
+> Note que: a parte da tradução e programação é feita SOLO e por pura paixão. Como DELTARUNE possui uma **grande** quantidade de conteúdo, as atualizações podem levar algum tempo, mas mesmo assim buscamos entregar algo com uma qualidade que se assemelhe ao "oficial".
 
 ---
 
-## 📝 Sobre nossa tradução
+## 📝 Sobre a tradução
 
-O português foi adicionado como um idioma independente, ou seja, possui a própria `lang.json`, sem a necessidade de modificar ou sobrescrever as frases e falas originais.
+Para adicionar a língua portuguesa no DELTARUNE, nós seguimos uma abordagem diferente que, em vez de substituir todas as falas do arquivo de linguagem da versão inglesa do jogo para o português, nós fizemos um patch que nos possibilita adicionar um arquivo de linguagem totalmente novo e sem depender dos outros (`lang_pt.json`), isso facilita as coisas e mantém o jogo intacto nos outros idiomas.
 
-O objetivo dessa tradução é oferecer uma experiência mais fiel à identidade do DELTARUNE e manter o jogo absolutamente intocado em sua versão original, com o jogador podendo alternar entre os idiomas sem precisar remover/substituir arquivos.
+Vale lembrar que a versão portuguesa anda junto da japonesa, ou seja, só traduzimos os termos que o japonês TAMBÉM traduz, isso ajuda a entregar uma tradução muito mais fiel a visão do próprio Toby Fox e dá uma experiência mais próxima de algo "oficial", assim, mantendo o jogo inteiramente fiel à própria identidade.
 
-Tentamos ao máximo manter a personalidade de cada personagem, seja o modo de falar, uso de gírias e etc. Sempre que for necessário, adaptaremos certos diálogos, piadas e referências para soarem mais naturais em português e sem perder a intenção do texto original. 
+E para deixar claro, todo o conteúdo do jogo é mantido absolutamente intocado e em sua versão original, com o jogador podendo alternar entre os idiomas sem precisar remover/substituir arquivos após adicionar a tradução, basta mudar o idioma como você normalmente faria no menu de seleção de capítulos.
+
+A personalidade de cada personagem foi adaptada para a versão portuguesa, seja o modo de falar, uso de gírias e etc. Sempre que for necessário, certos diálogos, piadas e referências serão adaptadas para soarem mais naturais em português, sem perder a intenção original. 
 
 Também usamos um [Glossário](docs/GLOSSARIO.md) e revisamos continuamente a tradução, corrigindo erros e refinando certas coisas com o passar do tempo, você pode ver mais sobre isso no próximo tópico abaixo.
+
+---
+
+## 📦 Um dos nossos diferenciais
+
+Juntamente da nossa tradução, também criamos um **sistema de atualização automática**, pois sabemos o quão chato é ficar baixando e substituindo arquivos toda vez que atualizam, o único problema é: o DELTARUNE funciona em Sandbox, significando que o jogo não pode acessar nenhuma pasta do seu computador sem ser a pasta dos seus saves ou a própria pasta do executável e subpastas, por isso, desenvolvemos a nossa própria DLL em C++ que nos dá uma "mãozinha", utilizamos uma função de carregar DLLs que a própria engine disponibiliza, fazendo o executável carregá-la e usá-la como intermediadora pra isso.
+
+Sempre que você iniciar o DELTARUNE, essa DLL verifica por novas versões neste repositório do GitHub e, se sua versão estiver desatualizada, um aviso é exibido informando que sua versão portuguesa está desatualizada e permite que você escolha entre baixar a nova versão agora ou depois, caso opte por baixar agora, nosso sistema faz tudo pra você, basta esperar a atualização ser concluída e apertar em reiniciar, a tela de seleção de capítulo será aberta de novo e pronto! Você já está na nova versão.
+
+Se desejar, pode ver esta [preview](https://cdn.discordapp.com/attachments/1504966275418558676/1546281589552582748/2026-09-06_18-59-37.mp4?ex=6b1d1db3&is=6b1bcc33&hm=4a5fa4735ba6db4fe77ba900c1fa09b87a6c02e1852634a1ea5defc2e1952a9a&) de uma das versões iniciais desse sistema (note que este vídeo não mostra a versão mais recente).
 
 ---
 
