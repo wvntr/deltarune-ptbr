@@ -2,17 +2,16 @@ name: Progresso da Tradução
 
 on:
   push:
-    branches: [dev]
+    branches: [dev, main]
     paths-ignore:
       - README.md
-      - manifest.json
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: progresso-dev
+  group: progresso-${{ github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -21,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: dev
+          ref: ${{ github.ref_name }}
           fetch-depth: 0
 
       - uses: actions/setup-python@v5
@@ -45,11 +44,11 @@ jobs:
                   return {}
 
           resultados = {}
-          caps = sorted(RAIZ.glob('chapter*_windows'))
+          caps = sorted(RAIZ.glob('capitulos/chapter*_windows'))
           prev_en = None
           for cap in caps:
-              pt_path = cap / 'traduzido' / 'lang_pt.json'
-              en_path = cap / 'original' / 'lang_en.json'
+              pt_path = cap / 'lang_pt.json'
+              en_path = cap / 'lang_en.json'
               if not pt_path.exists() or not en_path.exists():
                   continue
               pt = carregar(pt_path)
@@ -111,12 +110,12 @@ jobs:
           git commit -m "Progresso atualizado para ${DATA}."
 
           for i in 1 2 3; do
-            git fetch origin dev
-            if ! git rebase origin/dev; then
+            git fetch origin "$GITHUB_REF_NAME"
+            if ! git rebase "origin/$GITHUB_REF_NAME"; then
               git rebase --abort
               exit 1
             fi
-            if git push origin HEAD:dev; then
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then
               exit 0
             fi
             sleep $((i * 3))
