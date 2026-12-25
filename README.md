@@ -14,7 +14,7 @@ O progresso abaixo é atualizado automaticamente a cada alteração no repositó
 | Capítulo 2 |   0.00%   |
 | Capítulo 3 |   0.00%   |
 | Capítulo 4 |  0.00%   |
-| Capítulo 5 |  85.00%   |
+| Capítulo 5 |  88.72%   |
 
 > Note que: a parte da tradução e programação é feita SOLO e por pura paixão. Como DELTARUNE possui uma **grande** quantidade de conteúdo, as atualizações podem levar algum tempo, mas mesmo assim buscamos entregar algo com uma qualidade que se assemelhe ao "oficial".
 
